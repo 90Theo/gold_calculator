@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Metal Value Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Metal Value Studio</p>
+          <h1>Instant metal pricing for gold and silver.</h1>
+          <p class="subtitle">
+            Enter weight, pick a metal and currency, then compare the live material value
+            with your store price.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card__label">Price source</div>
+          <div class="hero-card__value">Metals.dev</div>
+          <div class="hero-card__note">
+            Live spot prices per troy ounce (60s updates).
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="panel">
+          <form class="form" data-form>
+            <div class="field">
+              <label for="weight">Metal weight</label>
+              <div class="inline">
+                <input
+                  id="weight"
+                  name="weight"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="e.g. 18.5"
+                  required
+                />
+                <select id="unit" name="unit" aria-label="Weight unit">
+                  <option value="g">Grams (g)</option>
+                  <option value="oz">Troy ounces (oz)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="metal">Metal type</label>
+              <select id="metal" name="metal">
+                <option value="gold">Gold (XAU)</option>
+                <option value="silver">Silver (XAG)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency">
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="CAD">CAD — Canadian Dollar</option>
+                <option value="AUD">AUD — Australian Dollar</option>
+                <option value="CHF">CHF — Swiss Franc</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+                <option value="CNY">CNY — Chinese Yuan</option>
+                <option value="INR">INR — Indian Rupee</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="storePrice">Final store price</label>
+              <input
+                id="storePrice"
+                name="storePrice"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="e.g. 249.00"
+              />
+              <p class="helper">Used to calculate the premium or discount.</p>
+            </div>
+
+            <button class="primary" type="submit">Fetch price &amp; calculate</button>
+            <p class="error" data-error hidden></p>
+          </form>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="results">
+            <div class="results__header">
+              <h2>Results</h2>
+              <div class="status" data-status>Waiting for a price fetch.</div>
+            </div>
+
+            <div class="grid">
+              <div class="metric">
+                <span class="metric__label">Market price per troy oz</span>
+                <strong class="metric__value" data-market>—</strong>
+                <span class="metric__meta" data-updated>—</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">Material value</span>
+                <strong class="metric__value" data-material>—</strong>
+                <span class="metric__meta" data-weight>—</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">Store price</span>
+                <strong class="metric__value" data-store>—</strong>
+                <span class="metric__meta" data-store-note>—</span>
+              </div>
+              <div class="metric metric--highlight" data-difference-card>
+                <span class="metric__label">Difference</span>
+                <strong class="metric__value" data-difference>—</strong>
+                <span class="metric__meta" data-difference-note>—</span>
+              </div>
+            </div>
+
+            <div class="note" data-note>
+              Add weight, choose a metal, and fetch the latest price.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
